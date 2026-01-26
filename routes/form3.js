@@ -8,6 +8,8 @@ const storage = multer.memoryStorage();
 const upload = multer({ storage });
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+
+
 // List of all possible file fields
 const fileFields = [
   { name: "state_license" },
