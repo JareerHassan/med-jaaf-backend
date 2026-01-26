@@ -32,17 +32,22 @@ router.post("/", async (req, res) => {
 
     // 🔹 HTML content with user's name at top
     const htmlContent = `
-      <div style="font-family: Arial, sans-serif; padding: 15px; line-height: 1.6;">
-       <h2>New Message from Your Website Visitor</h2>
-        <p><b>From:</b> ${name} &lt;${email}&gt;</p>
-        <p><b>Subject:</b> ${subject}</p>
-        <p><b>Message:</b><br>${message}</p>
-      </div>
+  <div style="font-family: Arial, sans-serif; padding: 15px; line-height: 1.6;">
+  <h2>New Message from Your Website Visitor</h2>
+
+  <p><b>From:</b> ${name}</p>
+  <p><b>Email:</b> ${email}</p>
+  
+  <p><b>Subject:</b> ${subject}</p>
+
+  <p><b>Message:</b><br>${message}</p>
+</div>
+
     `;
 
     // 🔹 Send Email via Resend
     const response = await resend.emails.send({
-      from: "Medjaaf <no-reply@medjaafsolutions.com>", // Verified domain
+      from: "Medjaaf <@medjaafsolutions.com>", // Verified domain
       to: "Medjaafsolutions@gmail.com",               // Your inbox
       replyTo: email,                                // Reply goes to user
       subject: `${name} sent you a message: ${subject}`, // User name in subject
