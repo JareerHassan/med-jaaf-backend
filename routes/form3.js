@@ -68,11 +68,11 @@ router.post("/", upload.fields(fileFields), async (req, res) => {
     const safe = (val) => val ? validator.escape(val.toString()) : "";
 
     // Map uploaded files
-   const attachments = Object.values(req.files || {}).flat().map(file => ({
-  filename: file.originalname,
-  type: file.mimetype, // Add MIME type
-  content: file.buffer.toString("base64"),
-}));
+    const attachments = Object.values(req.files || {}).flat().map(file => ({
+      filename: file.originalname,
+      type: file.mimetype, // Add MIME type
+      content: file.buffer.toString("base64"),
+    }));
 
 
     // Build HTML body
@@ -115,7 +115,7 @@ router.post("/", upload.fields(fileFields), async (req, res) => {
 
     // Send via Resend
     const response = await resend.emails.send({
-      from: "Medjaaf <contact@medjaafsolutions.com>",
+      from: "Medjaaf <no-reply@medjaafsolutions.com>",
       to: "Medjaafsolutions@gmail.com",
       replyTo: email_address,
       subject: ` ${safe(full_name)}`,
