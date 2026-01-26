@@ -102,7 +102,7 @@ router.post("/", upload.fields(fileFields), async (req, res) => {
         <p><b>Accepted Insurances:</b> ${safe(insurances)}</p>
         <p><b>Other Insurances:</b> ${safe(other_insurances)}</p>
 
-        <h3>Uploaded Documents (if any):</h3>
+        <h3>Uploaded Documents:</h3>
         <ul>
           ${attachments.length > 0 ? attachments.map(a => `<li>${a.filename}</li>`).join('') : '<li>None</li>'}
         </ul>
