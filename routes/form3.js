@@ -68,10 +68,12 @@ router.post("/", upload.fields(fileFields), async (req, res) => {
     const safe = (val) => val ? validator.escape(val.toString()) : "";
 
     // Map uploaded files
-    const attachments = Object.values(req.files || {}).flat().map(file => ({
-      filename: file.originalname,
-      content: file.buffer.toString("base64"),
-    }));
+   const attachments = Object.values(req.files || {}).flat().map(file => ({
+  filename: file.originalname,
+  type: file.mimetype, // Add MIME type
+  content: file.buffer.toString("base64"),
+}));
+
 
     // Build HTML body
     let html = `
