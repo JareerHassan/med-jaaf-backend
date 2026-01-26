@@ -6,7 +6,7 @@ const app = express();
 
 // ✅ CORS setup (Important)
 app.use(cors({
-  origin: "https://medjaafsolutions.com", 
+  origin: "http://localhost:3000", // Dev ke liye: "http://localhost:3000"
   methods: ["GET", "POST", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
