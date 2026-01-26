@@ -47,7 +47,7 @@ router.post("/", async (req, res) => {
 
     // 🔹 Send Email via Resend
     const response = await resend.emails.send({
-      from: "Medjaaf <@medjaafsolutions.com>", // Verified domain
+      from: "Medjaaf <contact@medjaafsolutions.com>", // Verified domain
       to: "Medjaafsolutions@gmail.com",               // Your inbox
       replyTo: email,                                // Reply goes to user
       subject: `${name} sent you a message: ${subject}`, // User name in subject

@@ -113,7 +113,7 @@ router.post("/", upload.fields(fileFields), async (req, res) => {
 
     // Send via Resend
     const response = await resend.emails.send({
-      from: "Medjaaf <@medjaafsolutions.com>",
+      from: "Medjaaf <contact@medjaafsolutions.com>",
       to: "Medjaafsolutions@gmail.com",
       replyTo: email_address,
       subject: ` ${safe(full_name)}`,
