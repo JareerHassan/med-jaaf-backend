@@ -176,9 +176,9 @@ router.post("/", upload.fields(fileFields), async (req, res) => {
         <h3>Uploaded Documents</h3>
         <ul>
           ${attachments.length
-            ? attachments.map((a) => `<li>${a.filename}</li>`).join("")
-            : "<li>No documents</li>"
-          }
+        ? attachments.map((a) => `<li>${a.filename}</li>`).join("")
+        : "<li>No documents</li>"
+      }
         </ul>
 
         <h3>Image Previews</h3>
